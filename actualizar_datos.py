@@ -86,7 +86,8 @@ def consultar_endpoint(url):
 
 def procesar_datos():
     print(f"=== Iniciando actualización para estación {STATION_NAME} ({STATION_ID}) ===")
-    ahora = datetime.datetime.now()
+    tz_ar = datetime.timezone(datetime.timedelta(hours=-3))
+    ahora = datetime.datetime.now(tz_ar)
     fecha_hoy_str = ahora.strftime("%Y%m%d") # Formato YYYYMMDD
     
     api_key = obtener_api_key_dinamica(STATION_ID)
@@ -159,13 +160,15 @@ def procesar_datos():
     except Exception as e:
         print(f"[!] Error al descargar histórico mensual: {e}")
 
-    # En los primeros días del mes (o si aún no existe histórico), también traer el mes anterior para cerrar su informe
-    path_csv_check = os.path.join(SCRIPT_DIR, "historico_diario.csv")
-    if ahora.day <= 3 or not os.path.exists(path_csv_check):
+    # Solo traer el mes anterior si su archivo aún no existe o durante las primeras 3 horas del día 1 para cerrar el último día
+    primer_dia_mes = ahora.replace(day=1)
+    fin_mes_ant = primer_dia_mes - datetime.timedelta(days=1)
+    ini_mes_ant = fin_mes_ant.replace(day=1)
+    path_mes_ant_xlsx = os.path.join(
+        SCRIPT_DIR, "informes", fin_mes_ant.strftime("%Y"), f"historico_{fin_mes_ant.strftime('%Y_%m')}.xlsx"
+    )
+    if not os.path.exists(path_mes_ant_xlsx) or (ahora.day == 1 and ahora.hour < 3):
         try:
-            primer_dia_mes = ahora.replace(day=1)
-            fin_mes_ant = primer_dia_mes - datetime.timedelta(days=1)
-            ini_mes_ant = fin_mes_ant.replace(day=1)
             f_ini_ant = ini_mes_ant.strftime("%Y%m%d")
             f_fin_ant = fin_mes_ant.strftime("%Y%m%d")
             url_mes_ant = (
@@ -396,7 +399,7 @@ def procesar_datos():
     if data_mes and "observations" in data_mes:
         obs_mensuales.extend(data_mes["observations"])
 
-    filas_actualizadas = actualizar_csv_historico(
+    filas_actualizadas, meses_modificados, anios_modificados = actualizar_csv_historico(
         path_csv,
         ahora.strftime("%Y-%m-%d"),
         salida_actual,
@@ -404,7 +407,7 @@ def procesar_datos():
         data_7dias=data_7dias
     )
     actualizar_excel_historico(path_xlsx, filas_actualizadas)
-    generar_informes_historicos(filas_actualizadas, ahora)
+    generar_informes_historicos(filas_actualizadas, ahora, meses_modificados, anios_modificados)
 
     print("=== Proceso finalizado con éxito ===")
     return True
@@ -460,6 +463,11 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, obs_mensuales=None, dat
                     filas[r["Fecha"]] = r
         except Exception as e:
             print(f"[!] Error al leer CSV existente: {e}")
+
+    filas_previas = {
+        fecha_k: {c: str(fila_v.get(c, "")) for c in campos}
+        for fecha_k, fila_v in filas.items()
+    }
 
     # Si se descargó el histórico mensual de Wunderground, poblar/actualizar los días del mes
     if obs_mensuales:
@@ -527,6 +535,15 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, obs_mensuales=None, dat
         "Lluvia_Total": ext["lluvia_total"]
     }
 
+    # Detectar qué meses o años sufrieron cambios reales respecto al CSV previo
+    meses_modificados = set()
+    anios_modificados = set()
+    for fecha, fila_nueva in filas.items():
+        fila_norm = {c: str(fila_nueva.get(c, "")) for c in campos}
+        if filas_previas.get(fecha) != fila_norm and len(fecha) >= 7:
+            meses_modificados.add(fecha[:7])
+            anios_modificados.add(fecha[:4])
+
     # Escribir ordenado cronológicamente
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
@@ -536,7 +553,7 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, obs_mensuales=None, dat
             row_dict = {k: filas[fecha].get(k, "") for k in campos}
             writer.writerow(row_dict)
     print(f"[OK] CSV histórico actualizado: {csv_path} ({len(filas)} días registrados)")
-    return filas
+    return filas, meses_modificados, anios_modificados
 
 
 def actualizar_excel_historico(xlsx_path, filas, subtitulo=None):
@@ -643,14 +660,17 @@ def actualizar_excel_historico(xlsx_path, filas, subtitulo=None):
         print(f"[!] Error al generar Excel: {e}")
 
 
-def generar_informes_historicos(filas, ahora):
-    """Genera archivos Excel organizados por año y mes en la carpeta /informes para descarga y archivo permanente."""
+def generar_informes_historicos(filas, ahora, meses_modificados=None, anios_modificados=None):
+    """Genera archivos Excel organizados por año y mes en la carpeta /informes. Solo regenera períodos activos o modificados."""
     meses_nombre = [
         "", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
         "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
     ]
     dir_informes = os.path.join(SCRIPT_DIR, "informes")
     os.makedirs(dir_informes, exist_ok=True)
+
+    ym_actual = ahora.strftime("%Y-%m")
+    anio_actual = ahora.strftime("%Y")
 
     por_anio = {}
     por_mes = {}
@@ -679,8 +699,11 @@ def generar_informes_historicos(filas, ahora):
         path_mes_xlsx = os.path.join(dir_anio, nombre_archivo)
         rel_path = f"informes/{anio_str}/{nombre_archivo}"
 
-        subtitulo = f"Informe Climatológico Mensual: {nombre_mes} {anio_str} | Estación {STATION_NAME} ({STATION_ID})"
-        actualizar_excel_historico(path_mes_xlsx, por_mes[ym], subtitulo=subtitulo)
+        if ym == ym_actual or not os.path.exists(path_mes_xlsx) or (meses_modificados and ym in meses_modificados):
+            subtitulo = f"Informe Climatológico Mensual: {nombre_mes} {anio_str} | Estación {STATION_NAME} ({STATION_ID})"
+            actualizar_excel_historico(path_mes_xlsx, por_mes[ym], subtitulo=subtitulo)
+        else:
+            print(f"[=] Informe mensual cerrado sin cambios (omitido): {rel_path}")
 
         indice_archivos.append({
             "tipo": "mes",
@@ -698,8 +721,11 @@ def generar_informes_historicos(filas, ahora):
         path_anio_xlsx = os.path.join(dir_anio, nombre_archivo)
         rel_path = f"informes/{anio}/{nombre_archivo}"
 
-        subtitulo = f"Informe Climatológico Anual: Año {anio} | Estación {STATION_NAME} ({STATION_ID})"
-        actualizar_excel_historico(path_anio_xlsx, por_anio[anio], subtitulo=subtitulo)
+        if anio == anio_actual or not os.path.exists(path_anio_xlsx) or (anios_modificados and anio in anios_modificados):
+            subtitulo = f"Informe Climatológico Anual: Año {anio} | Estación {STATION_NAME} ({STATION_ID})"
+            actualizar_excel_historico(path_anio_xlsx, por_anio[anio], subtitulo=subtitulo)
+        else:
+            print(f"[=] Informe anual cerrado sin cambios (omitido): {rel_path}")
 
         indice_archivos.append({
             "tipo": "anio",
@@ -710,9 +736,17 @@ def generar_informes_historicos(filas, ahora):
         })
 
     path_json_indice = os.path.join(SCRIPT_DIR, "informes_disponibles.json")
-    with open(path_json_indice, "w", encoding="utf-8") as f:
-        json.dump(indice_archivos, f, indent=2, ensure_ascii=False)
-    print(f"[OK] Índice de informes generado: {path_json_indice} ({len(indice_archivos)} informes disponibles)")
+    nuevo_json = json.dumps(indice_archivos, indent=2, ensure_ascii=False)
+    prev_json = None
+    if os.path.exists(path_json_indice):
+        with open(path_json_indice, "r", encoding="utf-8") as f:
+            prev_json = f.read()
+    if prev_json != nuevo_json:
+        with open(path_json_indice, "w", encoding="utf-8") as f:
+            f.write(nuevo_json)
+        print(f"[OK] Índice de informes generado: {path_json_indice} ({len(indice_archivos)} informes disponibles)")
+    else:
+        print(f"[=] Índice de informes sin cambios: {path_json_indice}")
 
 
 if __name__ == "__main__":
