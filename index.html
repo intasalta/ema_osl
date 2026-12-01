@@ -603,12 +603,11 @@
       return "Viento fuerte";
     }
 
-    // Fórmula barométrica oficial: Pabs = Prel * (1 - (0.0065 * 1309) / (T + 0.0065 * 1309 + 273.15)) ^ 5.257
-    function calcularPresionAbsoluta(pRel, tempC, h = 1309) {
+    // Fórmula barométrica estándar ISA (T0 = 288.15 K / 15°C): Pabs = Prel * (1 - (0.0065 * 1309) / 288.15) ^ 5.255
+    function calcularPresionAbsoluta(pRel, tempC = null, h = 1309) {
       if (pRel === null || pRel === undefined) return null;
-      const t = tempC !== null && tempC !== undefined ? parseFloat(tempC) : 15.0;
-      const factor = 1.0 - (0.0065 * h) / (t + 0.0065 * h + 273.15);
-      return parseFloat((pRel * Math.pow(factor, 5.257)).toFixed(1));
+      const factor = 1.0 - (0.0065 * h) / 288.15;
+      return parseFloat((pRel * Math.pow(factor, 5.255)).toFixed(1));
     }
 
     async function recargarDatos() {
