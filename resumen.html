@@ -19,6 +19,16 @@
     body { font-family: 'Inter', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    select option {
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+    html.dark select option {
+      background-color: #1e293b;
+      color: #f1f5f9;
+    }
   </style>
 
   <script>
@@ -102,7 +112,7 @@
           <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
             <i data-feather="filter" class="w-3.5 h-3.5 text-sky-500"></i>
             <span class="text-slate-500 dark:text-slate-400">Ver Mes:</span>
-            <select id="select-mes-vista" class="bg-transparent text-slate-800 dark:text-slate-100 font-bold focus:outline-none cursor-pointer"></select>
+            <select id="select-mes-vista" class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-bold focus:outline-none cursor-pointer rounded px-1"></select>
           </div>
           <div class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-semibold flex items-center gap-2">
             <i data-feather="database" class="w-4 h-4"></i>
@@ -180,7 +190,7 @@
             <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 shadow-sm">
               <i data-feather="archive" class="w-3.5 h-3.5 text-sky-500"></i>
               <label for="select-informes-historicos" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Archivo:</label>
-              <select id="select-informes-historicos" class="bg-transparent text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer">
+              <select id="select-informes-historicos" class="bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer rounded px-1">
                 <option value="historico_diario.xlsx">Histórico General Completo</option>
               </select>
               <button id="btn-descargar-archivo" class="p-1 rounded bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition" title="Descargar informe seleccionado">
