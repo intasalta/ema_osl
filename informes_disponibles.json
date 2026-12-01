@@ -1,0 +1,23 @@
+[
+  {
+    "tipo": "mes",
+    "periodo": "2026-12",
+    "etiqueta": "Diciembre 2026",
+    "archivo": "informes/2026/historico_2026_12.xlsx",
+    "dias": 1
+  },
+  {
+    "tipo": "mes",
+    "periodo": "2026-11",
+    "etiqueta": "Noviembre 2026",
+    "archivo": "informes/2026/historico_2026_11.xlsx",
+    "dias": 24
+  },
+  {
+    "tipo": "anio",
+    "periodo": "2026",
+    "etiqueta": "Año 2026 (Completo)",
+    "archivo": "informes/2026/historico_2026_completo.xlsx",
+    "dias": 25
+  }
+]
