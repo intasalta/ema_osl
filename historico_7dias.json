@@ -5865,9 +5865,9 @@
   {
     "stationID": "IVILLA1417",
     "tz": "America/Argentina/Salta",
-    "obsTimeUtc": "2026-12-03T23:38:51Z",
-    "obsTimeLocal": "2026-12-03 20:38:51",
-    "epoch": 1796341131,
+    "obsTimeUtc": "2026-12-03T23:49:22Z",
+    "obsTimeLocal": "2026-12-03 20:49:22",
+    "epoch": 1796341762,
     "lat": -24.743982,
     "lon": -65.485118,
     "solarRadiationHigh": null,
@@ -5898,7 +5898,7 @@
       "heatindexAvg": 13.3,
       "pressureMax": 1020.32,
       "pressureMin": 1019.64,
-      "pressureTrend": 0.0,
+      "pressureTrend": 0.9,
       "precipRate": null,
       "precipTotal": 3.56
     }
