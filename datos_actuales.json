@@ -9,9 +9,9 @@
     "longitud": -65.485304,
     "elevacion_m": 1309.0,
     "software": "Estación Salta / EasyWeather V9.3.0",
-    "actualizado_utc": "2026-12-04T02:10:15Z",
-    "actualizado_local": "2026-12-03 23:10:15",
-    "epoch": 1796350215,
+    "actualizado_utc": "2026-12-04T02:19:43Z",
+    "actualizado_local": "2026-12-03 23:19:43",
+    "epoch": 1796350783,
     "estado_qc": -1
   },
   "clima_actual": {
@@ -24,7 +24,7 @@
     "presion_relativa": 1021.3,
     "presion_absoluta": 872.5,
     "viento_velocidad": 0.0,
-    "viento_rafaga": 2.6,
+    "viento_rafaga": 0.0,
     "viento_direccion_grados": 68,
     "viento_direccion_cardinal": "ENE",
     "lluvia_tasa": 0.0,
