@@ -5865,9 +5865,9 @@
   {
     "stationID": "IVILLA1417",
     "tz": "America/Argentina/Salta",
-    "obsTimeUtc": "2026-12-03T23:49:22Z",
-    "obsTimeLocal": "2026-12-03 20:49:22",
-    "epoch": 1796341762,
+    "obsTimeUtc": "2026-12-03T23:58:50Z",
+    "obsTimeLocal": "2026-12-03 20:58:50",
+    "epoch": 1796342330,
     "lat": -24.743982,
     "lon": -65.485118,
     "solarRadiationHigh": null,
@@ -5886,7 +5886,7 @@
       "windspeedAvg": 0.0,
       "windgustHigh": 2.6,
       "windgustLow": 0.0,
-      "windgustAvg": 0.2,
+      "windgustAvg": 0.3,
       "dewptHigh": 13.3,
       "dewptLow": 13.1,
       "dewptAvg": 13.2,
@@ -5898,7 +5898,7 @@
       "heatindexAvg": 13.3,
       "pressureMax": 1020.32,
       "pressureMin": 1019.64,
-      "pressureTrend": 0.9,
+      "pressureTrend": 0.74,
       "precipRate": null,
       "precipTotal": 3.56
     }
