@@ -9,9 +9,9 @@
     "longitud": -65.485304,
     "elevacion_m": 1309.0,
     "software": "Estación Salta / EasyWeather V9.3.0",
-    "actualizado_utc": "2026-12-05T09:20:21Z",
-    "actualizado_local": "2026-12-05 06:20:21",
-    "epoch": 1796462421,
+    "actualizado_utc": "2026-12-05T09:29:51Z",
+    "actualizado_local": "2026-12-05 06:29:51",
+    "epoch": 1796462991,
     "estado_qc": -1
   },
   "clima_actual": {
@@ -33,9 +33,9 @@
     "uv": null
   },
   "extremos_hoy": {
-    "temperatura_max": 14.4,
-    "temperatura_min": 13.7,
-    "temperatura_media": 14.1,
+    "temperatura_max": 14.3,
+    "temperatura_min": 14.1,
+    "temperatura_media": 14.2,
     "humedad_max": 99.0,
     "humedad_min": 98.0,
     "presion_max": 1017.6,
