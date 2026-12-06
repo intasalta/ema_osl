@@ -15,9 +15,9 @@
     "estado_qc": -1
   },
   "clima_actual": {
-    "temperatura": 15.8,
-    "sensacion_termica": 15.8,
-    "indice_calor": 15.8,
+    "temperatura": 15.9,
+    "sensacion_termica": 15.9,
+    "indice_calor": 15.9,
     "punto_rocio": 15.7,
     "humedad": 99.0,
     "presion": 1011.2,
@@ -34,8 +34,8 @@
   },
   "extremos_hoy": {
     "temperatura_max": 16.1,
-    "temperatura_min": 15.8,
-    "temperatura_media": 16.0,
+    "temperatura_min": 15.9,
+    "temperatura_media": 16.1,
     "humedad_max": 99.0,
     "humedad_min": 99.0,
     "presion_max": 1011.3,
