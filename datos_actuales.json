@@ -38,16 +38,16 @@
     "temperatura_media": 18.8,
     "humedad_max": 99.0,
     "humedad_min": 69.0,
-    "presion_max": 1013.5,
+    "presion_max": 1013.7,
     "presion_min": 1009.1,
-    "presion_rel_max": 1013.5,
+    "presion_rel_max": 1013.7,
     "presion_rel_min": 1009.1,
-    "presion_abs_max": 865.8,
+    "presion_abs_max": 866.0,
     "presion_abs_min": 862.1,
-    "viento_maximo": 12.9,
-    "rafaga_maxima": 13.4,
-    "rafaga_direccion_grados": 90,
-    "rafaga_direccion_cardinal": "E",
+    "viento_maximo": 20.9,
+    "rafaga_maxima": 20.9,
+    "rafaga_direccion_grados": 45,
+    "rafaga_direccion_cardinal": "NE",
     "lluvia_total": 0.0
   }
 }
