@@ -4,7 +4,7 @@
     "periodo": "2026-12",
     "etiqueta": "Diciembre 2026",
     "archivo": "informes/2026/historico_2026_12.xlsx",
-    "dias": 9
+    "dias": 10
   },
   {
     "tipo": "mes",
@@ -18,6 +18,6 @@
     "periodo": "2026",
     "etiqueta": "Año 2026 (Completo)",
     "archivo": "informes/2026/historico_2026_completo.xlsx",
-    "dias": 33
+    "dias": 34
   }
 ]
