@@ -35,9 +35,9 @@
   "extremos_hoy": {
     "temperatura_max": 26.4,
     "temperatura_min": 20.3,
-    "temperatura_media": 21.5,
+    "temperatura_media": 21.6,
     "humedad_max": 99.0,
-    "humedad_min": 80.6,
+    "humedad_min": 78.0,
     "presion_max": 1011.0,
     "presion_min": 1006.5,
     "presion_rel_max": 1011.0,
