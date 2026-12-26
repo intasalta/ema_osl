@@ -6148,5 +6148,46 @@
       "precipRate": 0.0,
       "precipTotal": 0.0
     }
+  },
+  {
+    "stationID": "IVILLA1417",
+    "tz": "America/Argentina/Salta",
+    "obsTimeUtc": "2026-12-26T12:20:00Z",
+    "obsTimeLocal": "2026-12-26 09:20:00",
+    "epoch": 1798287600,
+    "lat": -24.743982,
+    "lon": -65.485118,
+    "solarRadiationHigh": null,
+    "uvHigh": null,
+    "winddirAvg": 10,
+    "humidityHigh": 87.0,
+    "humidityLow": 81.0,
+    "humidityAvg": 83.5,
+    "qcStatus": -1,
+    "metric": {
+      "tempHigh": 25.4,
+      "tempLow": 24.7,
+      "tempAvg": 25.1,
+      "windspeedHigh": 3.2,
+      "windspeedLow": 0.0,
+      "windspeedAvg": 0.9,
+      "windgustHigh": 3.2,
+      "windgustLow": 3.2,
+      "windgustAvg": 3.2,
+      "dewptHigh": 22.6,
+      "dewptLow": 21.8,
+      "dewptAvg": 22.1,
+      "windchillHigh": 25.4,
+      "windchillLow": 24.7,
+      "windchillAvg": 25.1,
+      "heatindexHigh": 26.1,
+      "heatindexLow": 25.5,
+      "heatindexAvg": 25.9,
+      "pressureMax": 1010.3,
+      "pressureMin": 1009.89,
+      "pressureTrend": 1.22,
+      "precipRate": 0.0,
+      "precipTotal": 0.0
+    }
   }
 ]
