@@ -1,6 +1,13 @@
 [
   {
     "tipo": "mes",
+    "periodo": "2027-01",
+    "etiqueta": "Enero 2027",
+    "archivo": "informes/2027/historico_2027_01.xlsx",
+    "dias": 1
+  },
+  {
+    "tipo": "mes",
     "periodo": "2026-12",
     "etiqueta": "Diciembre 2026",
     "archivo": "informes/2026/historico_2026_12.xlsx",
@@ -12,6 +19,13 @@
     "etiqueta": "Noviembre 2026",
     "archivo": "informes/2026/historico_2026_11.xlsx",
     "dias": 24
+  },
+  {
+    "tipo": "anio",
+    "periodo": "2027",
+    "etiqueta": "Año 2027 (Completo)",
+    "archivo": "informes/2027/historico_2027_completo.xlsx",
+    "dias": 1
   },
   {
     "tipo": "anio",
